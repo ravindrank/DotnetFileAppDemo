@@ -50,7 +50,17 @@ Inspect resolved NuGet packages:
 dotnet package list --file app.cs
 ```
 
-## 5. (Optional) Convert to a traditional project
+## 5. Publish the app
+
+On Windows, `dotnet publish app.cs` uses Native AOT and requires the Visual Studio C++ build tools. Install the **Desktop development with C++** workload and the x64 C++ tools to publish with Native AOT.
+
+If you don't need Native AOT, disable it when publishing:
+
+```powershell
+dotnet publish app.cs -p:PublishAot=false
+```
+
+## 6. (Optional) Convert to a traditional project
 
 If your demo grows into a full application, generate a `.csproj` with:
 
